@@ -128,6 +128,9 @@
 </head>
 <body>
 
+    <!-- Audio Backsound -->
+    <audio id="bg-audio" src="zenlabaudio.mpeg" loop preload="auto"></audio>
+
     <!-- OVERLAY MULAI (Menghindari pemblokiran Autoplay Audio di peramban) -->
     <div id="start-overlay" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-500">
         <h1 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 mb-6">ZENLAB</h1>
@@ -373,274 +376,37 @@
                 <div class="mt-4">
                     <h3 class="text-xl font-bold text-slate-300 mb-4 border-b border-slate-700 pb-2">Pilih Eksperimen Lab:</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        
-                        <button onclick="openLab('empty-lab', 'Push or Pull')" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:border-blue-400 group">
+
+                        <a href="pullpush.html" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:border-blue-400 group no-underline">
                             <div class="text-blue-400 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-arrows-left-right"></i></div>
                             <h4 class="font-bold text-lg text-slate-100">Push or Pull</h4>
                             <p class="text-xs text-slate-400 mt-1">Gaya dorong dan tarik asas.</p>
-                        </button>
+                        </a>
 
-                        <button onclick="openLab('empty-lab', 'Start or Stop')" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:emerald-400 group">
-                            <div class="text-emerald-400 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-play-pause"></i></div>
-                            <h4 class="font-bold text-lg text-slate-100">Start or Stop</h4>
-                            <p class="text-xs text-slate-400 mt-1">Hukum inersia dan pergerakan.</p>
-                        </button>
-
-                        <button onclick="openLab('empty-lab', 'Force Change Direction')" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:purple-400 group">
+                        <a href="forcechangedirection.html" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:border-purple-400 group no-underline">
                             <div class="text-purple-400 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-route"></i></div>
                             <h4 class="font-bold text-lg text-slate-100">Force Change Direction</h4>
                             <p class="text-xs text-slate-400 mt-1">Kesan gaya terhadap arah gerak.</p>
-                        </button>
+                        </a>
 
-                        <button onclick="openLab('empty-lab', 'Force Change Shape')" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:pink-400 group">
+                        <a href="forcechangeshape.html" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:border-pink-400 group no-underline">
                             <div class="text-pink-400 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-shapes"></i></div>
                             <h4 class="font-bold text-lg text-slate-100">Force Change the Shape</h4>
                             <p class="text-xs text-slate-400 mt-1">Kesan gaya mengubah bentuk objek.</p>
-                        </button>
+                        </a>
 
-                        <button onclick="openLab('empty-lab', 'Friction Some Surface')" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 rounded-xl p-4 text-left transition-all hover:-translate-y-1 hover:shadow-lg hover:amber-400 group">
-                            <div class="text-amber-400 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-road"></i></div>
-                            <h4 class="font-bold text-lg text-slate-100">Friction Some Surface</h4>
-                            <p class="text-xs text-slate-400 mt-1">Gesekan di berbagai permukaan.</p>
-                        </button>
-
-                        <!-- MODUL LAB YANG SUDAH AKTIF -->
-                        <button onclick="openLab('friction-meter', 'Friction Force Meter')" class="bg-blue-900/50 hover:bg-blue-800 border-2 border-blue-500 rounded-xl p-4 text-left transition-all hover:-translate-y-1 shadow-lg shadow-blue-500/20 group relative overflow-hidden">
+                        <a href="forcemeter.html" class="bg-blue-900/50 hover:bg-blue-800 border-2 border-blue-500 rounded-xl p-4 text-left transition-all hover:-translate-y-1 shadow-lg shadow-blue-500/20 group relative overflow-hidden no-underline">
                             <div class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-transparent pointer-events-none"></div>
                             <div class="text-blue-300 mb-2 text-2xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                             <h4 class="font-bold text-lg text-white">Friction Force Meter</h4>
                             <p class="text-xs text-blue-200 mt-1">Simulasi interaktif gaya gesek statis & kinetis.</p>
                             <span class="absolute top-3 right-3 bg-blue-500 text-white text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider">Sedia</span>
-                        </button>
+                        </a>
 
                     </div>
                 </div>
 
             </div>
-        </div>
-    </div>
-
-    <!-- LAB CONTAINERS -->
-    <div id="lab-container" class="hidden">
-        
-        <!-- Header Lab Universal (Kembali ke Zen) -->
-        <div class="fixed top-0 left-0 w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700 p-3 flex justify-between items-center px-6">
-            <button onclick="closeLab()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Zen
-            </button>
-            <div id="global-lab-title" class="font-bold text-slate-300 tracking-wider">ZENLAB</div>
-        </div>
-
-        <!-- 1. MODUL LAB KOSONG (SEMENTARA) -->
-        <div id="view-empty-lab" class="hidden min-h-screen flex flex-col items-center justify-center bg-slate-950 pt-16">
-            <i class="fa-solid fa-flask text-6xl text-slate-600 mb-6"></i>
-            <h2 id="empty-lab-title" class="text-3xl font-bold text-slate-300 mb-4">Nama Lab</h2>
-            <p class="text-slate-500 max-w-md text-center bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                Hai! Modul eksperimen ini sedang dipersiapkan oleh Ms. Hasna dan Zen. Sila pilih <strong>"Friction Force Meter"</strong> untuk mencoba simulasi yang sudah siap digunakan.
-            </p>
-        </div>
-
-        <!-- 2. LAB FRICTION FORCE METER -->
-        <div id="view-friction-meter" class="hidden friction-bg min-h-screen flex-col items-center justify-start p-3 md:p-6 pt-20 overflow-x-hidden">
-            <!-- Header Panel Lab -->
-            <header class="w-full max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-slate-700/50">
-                <div>
-                    <div class="flex items-center gap-3">
-                        <span class="bg-blue-500 text-white p-2 rounded-xl shadow-lg shadow-blue-500/30 animate-pulse">
-                            <i class="fa-solid fa-microscope text-xl"></i>
-                        </span>
-                        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-                            DIGITAL FRICTION DYNAMICS LAB
-                        </h1>
-                    </div>
-                    <p class="text-slate-400 text-xs md:text-sm mt-1">
-                        Simulasikan dinamika gaya gesek statis & kinetis berdasarkan material serta objek uji secara langsung.
-                    </p>
-                </div>
-                
-                <div class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-2xl border border-slate-700">
-                    <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
-                    <span class="text-xs font-semibold text-slate-300">Status Sensor: <strong class="text-emerald-400">Terselisih</strong></span>
-                </div>
-            </header>
-
-            <!-- Main Container Simulasi -->
-            <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                
-                <!-- Sisi Kiri: Monitor Dinamo & Arena Utama (8 Kolom) -->
-                <section class="lg:col-span-8 flex flex-col gap-6">
-                    
-                    <!-- Paparan Tolok Daya (Dynamometer) Presisi Tinggi -->
-                    <div class="glass-card rounded-3xl p-4 md:p-6 border border-slate-700 shadow-xl flex flex-col gap-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs font-bold text-slate-400 tracking-wider uppercase"><i class="fa-solid fa-magnifying-glass-chart mr-1 text-sky-400"></i> PAPARAN PRESEDUR TOLOK DAYA</span>
-                            <span class="bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full text-xs font-black" id="motion-state">PEGUN (STATIK)</span>
-                        </div>
-                        
-                        <!-- Batang Skala Mekanis -->
-                        <div class="relative w-full h-24 bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden flex items-center px-4">
-                            <!-- Kilauan Kaca -->
-                            <div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none h-1/2"></div>
-                            
-                            <!-- Kontainer Skala -->
-                            <div class="relative w-full h-full flex items-center">
-                                
-                                <!-- Poros Tegangan Pegas (Bergerak ke kanan saat ditarik) -->
-                                <div id="meter-tension-shaft" class="absolute left-0 h-4 bg-gradient-to-b from-slate-300 to-slate-500 border border-slate-600 rounded-r shadow-md transition-all duration-75" style="width: 40px;"></div>
-                                
-                                <!-- Penanda Unit Skala (0 s.d. 15 Newton) -->
-                                <div class="absolute inset-0 flex justify-between items-start pt-2 px-1 select-none">
-                                    <div class="w-full flex justify-between text-[11px] font-black text-slate-400" id="forcemeter-ticks">
-                                        <!-- Ditambah secara dinamis via JavaScript -->
-                                    </div>
-                                </div>
-
-                                <!-- Jarum Penunjuk Merah -->
-                                <div id="meter-red-pointer" class="absolute top-1 h-[70px] w-2 bg-red-500 z-10 transition-all duration-75 shadow-lg shadow-red-500/50" style="left: 40px;">
-                                    <div class="absolute -top-1.5 -left-1.5 w-5 h-4 bg-red-600 rounded-sm flex items-center justify-center text-[8px] text-white font-bold shadow">N</div>
-                                </div>
-
-                                <!-- Nilai Pembacaan Digital -->
-                                <div class="absolute right-4 bottom-3 bg-black/60 border border-slate-700 rounded-xl px-4 py-1.5 text-center">
-                                    <span class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest">Gaya Tegangan</span>
-                                    <span class="text-2xl font-black text-amber-400 tracking-wide" id="digital-force-readout">0.00 N</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Arena Visual Simulasi -->
-                    <div class="relative w-full h-[320px] bg-slate-950 rounded-3xl border-4 border-slate-700 overflow-hidden flex flex-col justify-end shadow-2xl">
-                        <!-- Garis Grid Latar Belakang Lab -->
-                        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:30px_30px] opacity-20 pointer-events-none"></div>
-
-                        <!-- Tag Info Mengambang -->
-                        <div class="absolute top-4 left-4 z-10 flex gap-2">
-                            <span class="bg-blue-600/90 text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow flex items-center gap-1.5">
-                                <i class="fa-solid fa-cube" id="obj-indicator-icon"></i> Objek: <span id="obj-indicator-name" class="text-amber-300">Kasut</span>
-                            </span>
-                            <span class="bg-slate-800/90 text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow flex items-center gap-1.5 border border-slate-700">
-                                <i class="fa-solid fa-layer-group"></i> Landasan: <span id="sole-indicator-name" class="text-cyan-300">Plastik</span>
-                            </span>
-                        </div>
-
-                        <!-- Kawasan Interaktif -->
-                        <div class="relative w-full h-full flex items-end justify-start pb-12 select-none">
-                            
-                            <!-- Permukaan Lantai Lintasan -->
-                            <div id="lab-ground" class="absolute bottom-0 left-0 w-full h-12 transition-all duration-500 concrete-floor"></div>
-
-                            <!-- Sistem Rig Penarik (Objek, tali penarik, pengait, tangan) -->
-                            <div id="lab-rig" class="absolute bottom-6 left-8 flex items-end transition-transform duration-75" style="transform: translateX(0px);">
-                                
-                                <!-- KONTAINER OBJEK UTAMA -->
-                                <div class="relative w-40 h-32 flex items-end justify-center" id="active-object-wrapper">
-                                    <!-- Objek SVG akan dimuatkan secara dinamis -->
-                                </div>
-
-                                <!-- Tali dan Kait Penarik -->
-                                <div class="relative h-16 w-20 -ml-2 flex items-center">
-                                    <svg class="w-full h-4" viewBox="0 0 100 15">
-                                        <line x1="0" y1="7" x2="100" y2="7" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2" />
-                                        <circle cx="5" cy="7" r="4" fill="#475569" />
-                                        <path d="M90,2 Q100,7 90,12" fill="none" stroke="#475569" stroke-width="3" />
-                                    </svg>
-                                </div>
-
-                                <!-- Tangan Penarik -->
-                                <div id="lab-pulling-hand" class="w-20 h-20 -ml-1 transition-transform duration-200">
-                                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
-                                        <path d="M5,45 Q15,40 25,40 Q40,32 55,38 C65,42 70,35 80,45 C88,53 90,65 80,75 C70,85 55,85 45,80 C35,76 20,80 10,70 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
-                                        <path d="M38,40 Q42,48 35,55 M48,42 Q52,50 45,58 M58,45 Q62,53 55,61" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                                        <path d="M5,45 L1,42 L1,72 L5,70 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-                                        <path d="M5,42 L5,73" stroke="#cbd5e1" stroke-width="3" />
-                                    </svg>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- Bar Panel Kawalan Arena -->
-                        <div class="h-14 bg-slate-900 border-t-2 border-slate-700 flex items-center justify-between px-6 z-10">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-slate-400">Ambang Geseran Sasaran:</span>
-                                <span class="text-lg font-black text-amber-400" id="target-max-force">3.00 N</span>
-                            </div>
-
-                            <div class="flex items-center gap-3">
-                                <button id="btn-reset" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-bold px-4 py-1.5 rounded-xl text-xs transition-all flex items-center gap-1.5">
-                                    <i class="fa-solid fa-rotate-left"></i> Set Semula
-                                </button>
-                                <button id="btn-pull" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black px-6 py-2 rounded-xl text-sm transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20">
-                                    <i class="fa-solid fa-play"></i> TARIK OBJEK
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- Sisi Kanan: Panel Konfigurator Objek & Material Base (4 Kolom) -->
-                <section class="lg:col-span-4 flex flex-col gap-6">
-                    
-                    <!-- LANGKAH 1: PILIH OBJEK UJI -->
-                    <div class="glass-card rounded-3xl p-5 border border-slate-700 flex flex-col gap-4">
-                        <h3 class="font-extrabold text-base text-slate-100 flex items-center gap-2">
-                            <span class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold">1</span>
-                            Pilih Objek Eksperimen
-                        </h3>
-
-                        <!-- Grid Kad Pilihan Objek -->
-                        <div class="grid grid-cols-2 gap-3" id="object-selector-grid">
-                            <!-- Ditambah secara dinamis via JavaScript -->
-                        </div>
-                    </div>
-
-                    <!-- LANGKAH 2: PILIH BASE / PERMURAAN KONTAK -->
-                    <div class="glass-card rounded-3xl p-5 border border-slate-700 flex flex-col gap-4 flex-grow">
-                        <h3 class="font-extrabold text-base text-slate-100 flex items-center gap-2">
-                            <span class="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold">2</span>
-                            Konfigurasi Dasar Lapisan
-                        </h3>
-
-                        <!-- Pilihan Lapisan Kontak -->
-                        <div class="flex flex-col gap-3 flex-grow justify-start" id="materials-container">
-                            <!-- Ditambah secara dinamis via JavaScript -->
-                        </div>
-                    </div>
-
-                </section>
-
-            </main>
-
-            <!-- Panel Penjelasan Sains -->
-            <section class="w-full max-w-6xl mt-6 mb-10">
-                <div class="blackboard rounded-3xl p-6 text-slate-100">
-                    <h2 class="font-bold text-xl mb-4 text-amber-300 flex items-center gap-2">
-                        <i class="fa-solid fa-chalkboard-user"></i> Penjelasan Ilmiah: Mengapa Gaya Gesek Berubah?
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm leading-relaxed opacity-95">
-                        <div class="border-r border-emerald-800/50 pr-4">
-                            <h4 class="font-bold text-emerald-300 mb-1">Koefisien Gesek (μ)</h4>
-                            <p class="text-xs text-slate-300">
-                                Setiap pasangan material memiliki koefisien gesek yang unik. Karet di atas rumput atau kertas amplas yang kasar membentuk ikatan mikroskopis yang kuat jika dibandingkan logam di atas es atau plastik yang licin.
-                            </p>
-                        </div>
-                        <div class="border-r border-emerald-800/50 pr-4">
-                            <h4 class="font-bold text-emerald-300 mb-1">Gaya Gesek Statis vs Kinetis</h4>
-                            <p class="text-xs text-slate-300">
-                                Sebelum gerakan dimulai, gaya tarik diimbangi sepenuhnya oleh gesekan statis. Ketika gaya tarik melebihi ambang batas gesekan statis maksimum, benda akan tergelincir dan beralih ke gaya gesek kinetis yang nilainya sedikit lebih kecil (lebih mudah ditarik).
-                            </p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-emerald-300 mb-1">Hambatan Gulir (Rolling Resistance)</h4>
-                            <p class="text-xs text-slate-300">
-                                Objek bulat seperti bola sepak atau kelereng mengalami gesekan gulir saat menggelinding. Keunggulan mekanis bentuk sferis ini menghasilkan gaya hambat yang jauh lebih rendah daripada objek datar seperti kasut atau ban terseret.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </div>
     </div>
 
@@ -737,12 +503,16 @@
 
         // Memulai aplikasi dari layar penutup (overlay)
         document.getElementById('btn-start-app').addEventListener('click', () => {
+            const audio = document.getElementById('bg-audio');
+            audio.volume = 0.25;
+            audio.play().catch(() => {});
+
             document.getElementById('start-overlay').classList.add('opacity-0', 'pointer-events-none');
             setTimeout(() => {
                 document.getElementById('start-overlay').classList.add('hidden');
                 document.getElementById('home-screen').classList.remove('hidden');
                 document.getElementById('home-screen').classList.add('flex');
-                
+
                 // Panggil salam suara Zen pertama kali
                 playZenGreeting();
             }, 500);
@@ -752,372 +522,6 @@
         if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
             speechSynthesis.onvoiceschanged = () => {};
         }
-
-        function openLab(labId, labName) {
-            document.getElementById('home-screen').classList.add('hidden');
-            document.getElementById('home-screen').classList.remove('flex');
-            
-            document.getElementById('lab-container').classList.remove('hidden');
-            document.getElementById('global-lab-title').innerText = labName;
-
-            document.getElementById('view-empty-lab').classList.add('hidden');
-            document.getElementById('view-empty-lab').classList.remove('flex');
-            document.getElementById('view-friction-meter').classList.add('hidden');
-            document.getElementById('view-friction-meter').classList.remove('flex');
-
-            if (labId === 'friction-meter') {
-                document.getElementById('view-friction-meter').classList.remove('hidden');
-                document.getElementById('view-friction-meter').classList.add('flex');
-                
-                if(!window.labInitialized) {
-                    initForcemeterTicks();
-                    updateScene();
-                    window.labInitialized = true;
-                }
-            } else {
-                document.getElementById('view-empty-lab').classList.remove('hidden');
-                document.getElementById('view-empty-lab').classList.add('flex');
-                document.getElementById('empty-lab-title').innerText = labName;
-            }
-        }
-
-        function closeLab() {
-            document.getElementById('lab-container').classList.add('hidden');
-            document.getElementById('home-screen').classList.remove('hidden');
-            document.getElementById('home-screen').classList.add('flex');
-            resetScene();
-        }
-
-        // --- 3. KODE EKSPERIMEN GAYA GESEK (INTEGRASI) ---
-        const experimentData = {
-            shoe: {
-                id: 'shoe',
-                name: 'Sports Shoe',
-                icon: 'fa-shoe-prints',
-                description: 'Casual sneaker dengan tali dinamis serta profil bawah karet.',
-                svg: `
-                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
-                        <path d="M15,85 Q12,55 35,55 Q45,55 60,38 C75,18 115,15 125,18 C135,20 142,42 145,55 C148,68 145,85 145,85 L140,88 L15,88 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5"/>
-                        <path d="M40,55 C55,55 70,40 85,35" fill="none" stroke="#2563eb" stroke-width="2" />
-                        <path d="M22,65 Q35,62 45,75" fill="none" stroke="#1d4ed8" stroke-width="2" />
-                        <path d="M15,85 Q13,70 25,65 C32,60 38,70 36,85 Z" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-                        <path d="M115,18 Q125,18 128,28 Q122,38 112,32 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-                        <path d="M68,43 L85,28 M62,51 L79,36 M56,59 L73,44" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                        <path id="svg-shoe-sole" d="M14,84 L146,84 C146,84 148,93 140,93 L20,93 C12,93 14,84 14,84 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
-                    </svg>
-                `,
-                materials: [
-                    { id: 'plastic', name: 'Plastic Base', force: 3.0, desc: 'Slick plastic polymer dengan nilai friksi rendah.', color: '#93c5fd', border: '#3b82f6', floor: 'concrete-floor' },
-                    { id: 'cardboard', name: 'Cardboard Base', force: 4.0, desc: 'Serat kertas padat berserat dengan friksi sedang.', color: '#b45309', border: '#78350f', floor: 'wood-floor' },
-                    { id: 'sandpaper', name: 'Sandpaper Base', force: 10.0, desc: 'Butiran pasir silika kasar menghasilkan gesekan maksimum.', color: '#4b5563', border: '#1f2937', floor: 'grass-floor' }
-                ]
-            },
-            tyre: {
-                id: 'tyre',
-                name: 'Heavy Duty Tyre',
-                icon: 'fa-circle-dot',
-                description: 'Ban komposit karet tebal dengan ulir tapak pengarah air.',
-                svg: `
-                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
-                        <circle cx="80" cy="60" r="45" fill="#1e293b" stroke="#0f172a" stroke-width="6"/>
-                        <circle cx="80" cy="60" r="41" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10, 5"/>
-                        <circle cx="80" cy="60" r="47" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4, 6"/>
-                        <circle cx="80" cy="60" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
-                        <circle cx="80" cy="60" r="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-                        <path d="M80,15 L80,105 M35,60 L125,60" stroke="#64748b" stroke-width="3" />
-                        <circle cx="80" cy="60" r="6" fill="#475569" />
-                        <rect id="svg-tyre-contact" x="50" y="100" width="60" height="5" rx="2" fill="#e2e8f0" />
-                    </svg>
-                `,
-                materials: [
-                    { id: 'iron', name: 'Steel Lining', force: 2.0, desc: 'Bantalan baja halus di atas beton halus.', color: '#cbd5e1', border: '#64748b', floor: 'concrete-floor' },
-                    { id: 'cloth', name: 'Canvas Wrap', force: 5.0, desc: 'Lapisan rajutan kanvas berserat penahan geseran.', color: '#fca5a5', border: '#dc2626', stroke: '#be185d', floor: 'wood-floor' },
-                    { id: 'rubber', name: 'Raw Rubber', force: 8.0, desc: 'Bahan karet murni elastis dengan kohesi tinggi.', color: '#0f172a', border: '#000000', floor: 'grass-floor' }
-                ]
-            },
-            ball: {
-                id: 'ball',
-                name: 'Sports Ball',
-                icon: 'fa-baseball',
-                description: 'Bola angin karet bertekstur yang mengalami gesekan menggelinding.',
-                svg: `
-                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
-                        <circle cx="80" cy="60" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
-                        <path d="M80,30 L90,40 L85,55 L75,55 L70,40 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
-                        <path d="M80,30 L80,20" stroke="#0f172a" stroke-width="2" />
-                        <path d="M90,40 L105,38" stroke="#0f172a" stroke-width="2" />
-                        <path d="M85,55 L100,65 L110,60" stroke="#0f172a" stroke-width="2" />
-                        <path d="M75,55 L60,65 L50,60" stroke="#0f172a" stroke-width="2" />
-                        <path d="M70,40 L55,38" stroke="#0f172a" stroke-width="2" />
-                        <path d="M100,65 L95,85 L80,90 C80,90 70,88 65,85 L60,65" fill="none" stroke="#0f172a" stroke-width="2" />
-                        <path d="M95,85 L80,100" stroke="#0f172a" stroke-width="2" />
-                        <path d="M42,45 C50,30 70,25 95,35" fill="none" stroke="#cbd5e1" stroke-width="3" />
-                        <ellipse id="svg-ball-contact" cx="80" cy="99" rx="18" ry="3" fill="#94a3b8" />
-                    </svg>
-                `,
-                materials: [
-                    { id: 'glass', name: 'Glass Track', force: 0.4, desc: 'Lintasan kaca super halus bebas gesek.', color: '#e0f2fe', border: '#38bdf8', floor: 'ice-floor' },
-                    { id: 'cement', name: 'Cement Track', force: 1.2, desc: 'Landasan beton laboratorium yang rata.', color: '#94a3b8', border: '#475569', floor: 'concrete-floor' },
-                    { id: 'grass', name: 'Grass Field', force: 2.5, desc: 'Helaian rumput hidup penahan energi kinetik bola.', color: '#22c55e', border: '#15803d', floor: 'grass-floor' }
-                ]
-            },
-            marble: {
-                id: 'marble',
-                name: 'Glass Marble',
-                icon: 'fa-bowling-ball',
-                description: 'Kelereng kaca padat mengilap dengan pita motif berwarna di dalamnya.',
-                svg: `
-                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
-                        <circle cx="80" cy="60" r="22" fill="url(#glass-grad)" stroke="#0284c7" stroke-width="3"/>
-                        <path d="M68,52 C72,45 85,45 92,62 C95,70 82,78 74,72 C70,68 66,58 78,56" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M72,58 C74,52 82,52 86,62" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
-                        <ellipse cx="73" cy="48" rx="6" ry="3" fill="#ffffff" transform="rotate(-30 73 48)"/>
-                        <circle id="svg-marble-contact" cx="80" cy="81" r="5" fill="#bae6fd" opacity="0.8"/>
-                        
-                        <defs>
-                            <radialGradient id="glass-grad" cx="40%" cy="40%" r="60%">
-                                <stop offset="0%" stop-color="#e0f2fe"/>
-                                <stop offset="70%" stop-color="#38bdf8"/>
-                                <stop offset="100%" stop-color="#0284c7"/>
-                            </radialGradient>
-                        </defs>
-                    </svg>
-                `,
-                materials: [
-                    { id: 'ice', name: 'Ice Coating', force: 0.1, desc: 'Minyak beku atau lapisan es licin sempurna.', color: '#bae6fd', border: '#ffffff', floor: 'ice-floor' },
-                    { id: 'wood', name: 'Wood Board', force: 0.5, desc: 'Papan kayu terpernis mengilap tahan gesekan.', color: '#b45309', border: '#78350f', floor: 'wood-floor' },
-                    { id: 'carpet', name: 'Shag Carpet', force: 1.0, desc: 'Serabut karpet lebat penyerap momentum putar.', color: '#a855f7', border: '#7e22ce', floor: 'concrete-floor' }
-                ]
-            }
-        };
-
-        let currentObjectId = 'shoe';
-        let currentMaterialId = 'plastic';
-        let isRunning = false;
-        let animId = null;
-
-        function initForcemeterTicks() {
-            const ticksContainer = document.getElementById('forcemeter-ticks');
-            ticksContainer.innerHTML = '';
-            for (let i = 0; i <= 15; i++) {
-                const tickDiv = document.createElement('div');
-                tickDiv.className = 'flex flex-col items-center flex-1 relative';
-                
-                const isMajor = i % 5 === 0;
-                const isEven = i % 2 === 0;
-                
-                tickDiv.innerHTML = `
-                    <div class="w-[2px] ${isMajor ? 'h-6 bg-slate-200' : isEven ? 'h-4 bg-slate-400' : 'h-2 bg-slate-500'}"></div>
-                    <span class="mt-1 ${isMajor ? 'text-slate-100 font-extrabold text-[12px]' : 'text-slate-500 text-[9px]'}">${i}</span>
-                `;
-                ticksContainer.appendChild(tickDiv);
-            }
-        }
-
-        function renderObjectSelector() {
-            const grid = document.getElementById('object-selector-grid');
-            grid.innerHTML = '';
-
-            Object.keys(experimentData).forEach(key => {
-                const obj = experimentData[key];
-                const isSelected = key === currentObjectId;
-
-                const card = document.createElement('div');
-                card.className = `cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col items-center gap-2 text-center select-none ${
-                    isSelected 
-                    ? 'border-blue-500 bg-blue-500/10 shadow-lg shadow-blue-500/10' 
-                    : 'border-slate-700 bg-slate-800/40 hover:border-slate-600'
-                }`;
-                card.onclick = () => selectObject(key);
-
-                card.innerHTML = `
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg ${
-                        isSelected ? 'bg-blue-500 text-slate-950' : 'bg-slate-700 text-slate-300'
-                    }">
-                        <i class="fa-solid ${obj.icon}"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-extrabold text-xs text-slate-200">${obj.name}</h4>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function renderMaterialOptions() {
-            const container = document.getElementById('materials-container');
-            container.innerHTML = '';
-
-            const obj = experimentData[currentObjectId];
-
-            obj.materials.forEach(mat => {
-                const isSelected = mat.id === currentMaterialId;
-
-                const card = document.createElement('div');
-                card.className = `cursor-pointer rounded-2xl p-3 border-2 transition-all flex items-center justify-between select-none ${
-                    isSelected 
-                    ? 'border-cyan-500 bg-cyan-500/10 shadow-lg' 
-                    : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'
-                }`;
-                card.onclick = () => selectMaterial(mat.id);
-
-                card.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded-full border-2 border-slate-500 flex items-center justify-center ${isSelected ? 'border-cyan-400' : ''}">
-                            <div class="w-2 h-2 rounded-full ${isSelected ? 'bg-cyan-400' : 'bg-transparent'}"></div>
-                        </div>
-                        <div class="text-left">
-                            <span class="block font-bold text-sm text-slate-100">${mat.name}</span>
-                            <span class="block text-[11px] text-slate-400 leading-tight">${mat.desc}</span>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <span class="bg-slate-700 text-amber-300 font-extrabold px-2.5 py-1 rounded-lg text-xs border border-slate-600">
-                            ${mat.force.toFixed(1)} N
-                        </span>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function selectObject(objId) {
-            if (isRunning) return;
-            currentObjectId = objId;
-            currentMaterialId = experimentData[objId].materials[0].id;
-            updateScene();
-        }
-
-        function selectMaterial(matId) {
-            if (isRunning) return;
-            currentMaterialId = matId;
-            updateScene();
-        }
-
-        function updateScene() {
-            const obj = experimentData[currentObjectId];
-            const mat = obj.materials.find(m => m.id === currentMaterialId);
-
-            renderObjectSelector();
-            renderMaterialOptions();
-
-            document.getElementById('obj-indicator-name').innerText = obj.name;
-            document.getElementById('sole-indicator-name').innerText = mat.name;
-            document.getElementById('target-max-force').innerText = `${mat.force.toFixed(2)} N`;
-
-            const wrapper = document.getElementById('active-object-wrapper');
-            wrapper.innerHTML = obj.svg;
-
-            setTimeout(() => {
-                const shoeSole = document.getElementById('svg-shoe-sole');
-                const tyreContact = document.getElementById('svg-tyre-contact');
-                const ballContact = document.getElementById('svg-ball-contact');
-                const marbleContact = document.getElementById('svg-marble-contact');
-
-                if (shoeSole) {
-                    shoeSole.style.fill = mat.color;
-                    shoeSole.style.stroke = mat.border;
-                }
-                if (tyreContact) {
-                    tyreContact.style.fill = mat.color;
-                    if (mat.stroke) {
-                        tyreContact.style.stroke = mat.stroke;
-                    }
-                }
-                if (ballContact) {
-                    ballContact.style.fill = mat.color;
-                }
-                if (marbleContact) {
-                    marbleContact.style.fill = mat.color;
-                }
-            }, 10);
-
-            const labGround = document.getElementById('lab-ground');
-            labGround.className = `absolute bottom-0 left-0 w-full h-12 transition-all duration-500 ${mat.floor}`;
-
-            resetScene();
-        }
-
-        function resetScene() {
-            if (animId) {
-                cancelAnimationFrame(animId);
-            }
-            isRunning = false;
-
-            document.getElementById('btn-pull').disabled = false;
-            document.getElementById('btn-pull').classList.remove('opacity-50', 'cursor-not-allowed');
-
-            document.getElementById('motion-state').innerText = "PEGUN (STATIK)";
-            document.getElementById('motion-state').className = "bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full text-xs font-black";
-            document.getElementById('digital-force-readout').innerText = "0.00 N";
-
-            document.getElementById('meter-red-pointer').style.left = "40px";
-            document.getElementById('meter-tension-shaft').style.width = "40px";
-            document.getElementById('lab-rig').style.transform = "translateX(0px)";
-        }
-
-        function executeSimulation() {
-            if (isRunning) return;
-            isRunning = true;
-
-            const btnPull = document.getElementById('btn-pull');
-            btnPull.disabled = true;
-            btnPull.classList.add('opacity-50', 'cursor-not-allowed');
-
-            const obj = experimentData[currentObjectId];
-            const mat = obj.materials.find(m => m.id === currentMaterialId);
-            const limitForce = mat.force;
-
-            const duration = 3000; 
-            const startTime = performance.now();
-
-            const pointerMinPos = 40;  
-            const pointerMaxPos = 440; 
-
-            const motionState = document.getElementById('motion-state');
-
-            function animate(now) {
-                const elapsed = now - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-
-                const t = progress;
-                const forceProgress = t < 0.5 ? (4 * t * t * t) : (1 - Math.pow(-2 * t + 2, 3) / 2);
-                
-                const currentForce = forceProgress * limitForce;
-                document.getElementById('digital-force-readout').innerText = `${currentForce.toFixed(2)} N`;
-
-                const forceRatio = currentForce / 15.0; 
-                const pointerLeft = pointerMinPos + (forceRatio * (pointerMaxPos - pointerMinPos));
-                
-                document.getElementById('meter-red-pointer').style.left = `${pointerLeft}px`;
-                document.getElementById('meter-tension-shaft').style.width = `${pointerLeft}px`;
-
-                if (currentForce < limitForce * 0.98) {
-                    motionState.innerText = "MENAHAN (STATIK)";
-                    motionState.className = "bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-xs font-black";
-                } else {
-                    motionState.innerText = "MENGGELINCIR (KINETIK)";
-                    motionState.className = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-black animate-pulse";
-                }
-
-                if (progress > 0.45) {
-                    const slideProgress = (progress - 0.45) / 0.55;
-                    const travelX = slideProgress * 150; 
-                    document.getElementById('lab-rig').style.transform = `translateX(${travelX}px)`;
-                }
-
-                if (progress < 1) {
-                    animId = requestAnimationFrame(animate);
-                } else {
-                    isRunning = false;
-                }
-            }
-
-            animId = requestAnimationFrame(animate);
-        }
-
-        document.getElementById('btn-pull').addEventListener('click', executeSimulation);
-        document.getElementById('btn-reset').addEventListener('click', resetScene);
 
     </script>
 </body>

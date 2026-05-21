@@ -48,6 +48,25 @@
 </head>
 <body class="h-screen w-screen flex flex-col md:flex-row overflow-hidden select-none">
 
+    <!-- Audio Backsound -->
+    <audio id="bg-audio" src="zenlabaudio.mpeg" loop autoplay></audio>
+    <script>
+        (function() {
+            var a = document.getElementById('bg-audio');
+            a.volume = 0.25;
+            a.play().catch(function() {
+                document.addEventListener('click', function unlock() {
+                    a.play(); document.removeEventListener('click', unlock);
+                }, { once: true });
+            });
+        })();
+    </script>
+
+    <!-- Tombol Kembali ke Halaman Utama -->
+    <a href="Index.html" style="position:fixed;top:16px;left:16px;z-index:9999;" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-lg">
+        <i class="fa-solid fa-arrow-left"></i> Halaman Utama
+    </a>
+
     <!-- LEFT BAR: Control Panel & Science Materials (Now includes the Quiz!) -->
     <div class="w-full md:w-1/3 lg:w-[390px] bg-[#111625] border-r border-slate-800 flex flex-col h-1/2 md:h-full z-10 overflow-y-auto">
         

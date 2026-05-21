@@ -53,6 +53,25 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between text-slate-800">
 
+    <!-- Audio Backsound -->
+    <audio id="bg-audio" src="zenlabaudio.mpeg" loop autoplay></audio>
+    <script>
+        (function() {
+            var a = document.getElementById('bg-audio');
+            a.volume = 0.25;
+            a.play().catch(function() {
+                document.addEventListener('click', function unlock() {
+                    a.play(); document.removeEventListener('click', unlock);
+                }, { once: true });
+            });
+        })();
+    </script>
+
+    <!-- Tombol Kembali ke Halaman Utama -->
+    <a href="Index.html" style="position:fixed;top:16px;left:16px;z-index:9999;" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-lg">
+        <i class="fa-solid fa-arrow-left"></i> Halaman Utama
+    </a>
+
     <!-- HEADER / NAVIGATION -->
     <header class="bg-white/80 backdrop-blur-md shadow-md border-b-4 border-amber-400 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
