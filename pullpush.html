@@ -46,6 +46,25 @@
 </head>
 <body class="bg-gradient-to-b from-orange-300 via-amber-400 to-amber-600 h-screen w-screen flex flex-col justify-between select-none">
 
+    <!-- Audio Backsound -->
+    <audio id="bg-audio" src="zenlabaudio.mpeg" loop autoplay></audio>
+    <script>
+        (function() {
+            var a = document.getElementById('bg-audio');
+            a.volume = 0.25;
+            a.play().catch(function() {
+                document.addEventListener('click', function unlock() {
+                    a.play(); document.removeEventListener('click', unlock);
+                }, { once: true });
+            });
+        })();
+    </script>
+
+    <!-- Tombol Kembali ke Halaman Utama -->
+    <a href="Index.html" style="position:fixed;top:16px;left:16px;z-index:9999;" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors shadow-lg" style="text-decoration:none;">
+        <i class="fa-solid fa-arrow-left"></i> Halaman Utama
+    </a>
+
     <!-- MAIN WELCOME MENU OVERLAY (Full screen on load) -->
     <div id="welcomeMenu" class="absolute inset-0 z-50 flex flex-col items-center justify-center p-4 bg-gradient-to-tr from-amber-950/95 via-orange-900/90 to-amber-900/95 backdrop-blur-md transition-all duration-500">
         <div class="max-w-xl w-full text-center bg-white/10 p-8 rounded-[2.5rem] border border-white/20 shadow-2xl backdrop-blur-lg transform scale-100 transition-all duration-300">
