@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Force & Shapes - 3rd Grade Science Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Fun pulse animation for buttons */
+        .btn-bounce {
+            animation: bounce-slow 2s infinite;
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Custom scrollbar for fun UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white/80 backdrop-blur-md shadow-md border-b-4 border-amber-400 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 p-2.5 rounded-2xl shadow-inner text-white text-2xl animate-spin-slow">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl title-font text-amber-500 tracking-wide drop-shadow-sm">SciPlay Lab</h1>
+                    <p class="text-xs font-bold text-slate-500 tracking-widest uppercase">Grade 3 Science Quest</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="bg-indigo-100 px-4 py-2 rounded-full border-2 border-indigo-300 flex items-center gap-2">
+                    <span class="text-indigo-600 font-bold text-sm">Target:</span>
+                    <span class="bg-indigo-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Forces & Shapes</span>
+                </div>
+                <button onclick="showInstructions()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-full transition-all duration-200 shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question"></i> Help
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 flex flex-col md:flex-row gap-6 items-stretch">
+        
+        <!-- LEFT SIDE: CONTROLS & SCIENCE THEORY (1/3 width) -->
+        <div class="w-full md:w-1/3 flex flex-col gap-4">
+            <!-- SCIENCE BUDDY CORNER -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-b-8 border-indigo-400 relative overflow-hidden flex-grow flex flex-col justify-between">
+                <div class="absolute -right-8 -top-8 w-24 h-24 bg-indigo-50 rounded-full"></div>
+                
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white text-xl shadow-md border-2 border-white">
+                            🤖
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-900 leading-tight">Professor Robo</h3>
+                            <span class="text-xs text-indigo-500 font-semibold">Your Science Lab Guide</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 relative mb-4">
+                        <!-- Speech bubble arrow -->
+                        <div class="absolute -left-2 top-5 w-4 h-4 bg-slate-50 border-l-2 border-b-2 border-slate-100 rotate-45"></div>
+                        <p id="professor-dialogue" class="text-sm font-semibold text-slate-700 leading-relaxed">
+                            Welcome, young scientist! Today we will discover how <span class="text-rose-500 font-extrabold underline">Force (pushes and pulls)</span> can change the shape of various cool objects! Select an activity to start.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LEARNING CARD -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <h4 class="title-font text-amber-600 text-sm mb-1"><i class="fa-solid fa-lightbulb"></i> Scientific Fact!</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A <b>force</b> is a push or pull. When you apply a force onto an object, it can change its <b>shape</b>! Some objects go back to their original shape, while others change permanently!
+                    </p>
+                </div>
+            </div>
+
+            <!-- ACTIVITY SELECTOR -->
+            <div class="bg-white rounded-3xl p-5 shadow-lg border-b-8 border-emerald-400">
+                <h3 class="title-font text-emerald-600 text-lg mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-flask"></i> Choose Science Activity:
+                </h3>
+                
+                <div class="flex flex-col gap-2.5">
+                    <!-- Activity 1: Clay Play -->
+                    <button onclick="switchActivity('clay')" id="btn-clay" class="activity-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-emerald-700 flex items-center justify-between transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-left">
+                        <span class="flex items-center gap-3">
+                            <span class="text-2xl">🟢</span>
+                            <span>
+                                <span class="block text-sm">ACTIVITY 1</span>
+                                <span class="block text-xs text-emerald-100 font-normal">Play with Slime & Clay</span>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+
+                    <!-- Activity 2: Wire Bending -->
+                    <button onclick="switchActivity('wire')" id="btn-wire" class="activity-btn w-full bg-slate-100 hover:bg-indigo-50 text-slate-700 font-bold py-3.5 px-4 rounded-2xl shadow-sm border-2 border-slate-200 hover:border-indigo-300 flex items-center justify-between transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-left">
+                        <span class="flex items-center gap-3">
+                            <span class="text-2xl">🔗</span>
+                            <span>
+                                <span class="block text-sm">ACTIVITY 2</span>
+                                <span class="block text-xs text-slate-400 font-normal">Bend the Metallic Wire</span>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+
+                    <!-- Activity 3: Pencil Snapping -->
+                    <button onclick="switchActivity('pencil')" id="btn-pencil" class="activity-btn w-full bg-slate-100 hover:bg-indigo-50 text-slate-700 font-bold py-3.5 px-4 rounded-2xl shadow-sm border-2 border-slate-200 hover:border-indigo-300 flex items-center justify-between transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 text-left">
+                        <span class="flex items-center gap-3">
+                            <span class="text-2xl">✏️</span>
+                            <span>
+                                <span class="block text-sm">ACTIVITY 3</span>
+                                <span class="block text-xs text-slate-400 font-normal">Snap a Wooden Pencil</span>
+                            </span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: THE 3D INTERACTIVE PLAYGROUND (2/3 width) -->
+        <div class="w-full md:w-2/3 flex flex-col gap-4">
+            
+            <!-- THE WORKSPACE PANEL -->
+            <div class="bg-white rounded-3xl shadow-lg border-b-8 border-sky-400 overflow-hidden flex flex-col flex-grow relative min-h-[400px]">
+                
+                <!-- TOP BAR OF THE PLAYGROUND -->
+                <div class="bg-sky-50 px-6 py-3 border-b border-sky-100 flex justify-between items-center flex-wrap gap-2">
+                    <div class="flex items-center gap-2 text-sky-700 font-bold">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span id="activity-title" class="title-font tracking-wide">Activity: Slime & Clay Play</span>
+                    </div>
+                    <!-- Indicator of Applied Force -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Applied Force:</span>
+                        <span id="force-intensity-badge" class="bg-rose-100 text-rose-600 text-xs px-2.5 py-1 rounded-full font-bold border border-rose-200 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                            <span id="force-level-text">0 N (None)</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CANVAS CONTAINER (Where Three.js does the magic) -->
+                <div id="canvas-container" class="relative flex-grow w-full bg-gradient-to-b from-sky-50/30 to-slate-50 cursor-grab active:cursor-grabbing">
+                    <!-- Instruction Overlay (Tap to interact) -->
+                    <div id="canvas-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/20 backdrop-blur-[1px] pointer-events-none transition-all duration-300">
+                        <div class="bg-white/95 p-5 rounded-2xl shadow-xl border-2 border-sky-300 text-center max-w-sm mx-4 transform scale-95 animate-pulse">
+                            <div class="text-4xl mb-2">💡</div>
+                            <h4 class="title-font text-sky-600 text-base mb-1">Interactive Sandbox</h4>
+                            <p id="canvas-hint" class="text-xs text-slate-600">Drag or click on the object to apply FORCE and watch how it changes shape!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Canvas will be injected here -->
+                </div>
+
+                <!-- ACTION BAR - CONTROLLER SLIDER -->
+                <div class="bg-slate-50 border-t border-slate-100 p-5 flex flex-col gap-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center mb-1">
+                                <label for="force-slider" class="text-sm font-bold text-slate-600 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-holding-hand text-indigo-500"></i>
+                                    <span>Control Force Level (Push / Pull strength):</span>
+                                </label>
+                                <span id="slider-val-label" class="text-xs font-extrabold bg-indigo-500 text-white px-2.5 py-0.5 rounded-full">0% (Gentle)</span>
+                            </div>
+                            <input type="range" id="force-slider" min="0" max="100" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500 hover:accent-indigo-600 transition-all">
+                        </div>
+                        
+                        <!-- Control Buttons -->
+                        <div class="flex gap-2 shrink-0">
+                            <button id="reset-shape-btn" onclick="resetCurrentSimulation()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-md border-b-4 border-rose-700 flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Shape
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Physics Insight dynamic text box -->
+                    <div class="bg-white border border-slate-200 p-3.5 rounded-2xl flex items-start gap-3">
+                        <div class="text-2xl mt-0.5">🧐</div>
+                        <div>
+                            <h5 class="font-bold text-xs text-slate-500 tracking-wider uppercase">Live Lab Analysis</h5>
+                            <p id="physics-analysis" class="text-sm text-slate-600 font-medium">No force applied. The object retains its default shape.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LAB SUMMARY & INTERACTIVE QUIZ SECTION -->
+            <div class="bg-indigo-900 text-indigo-100 rounded-3xl p-5 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-40 h-40 bg-indigo-800 rounded-full opacity-50"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="bg-indigo-700 text-amber-300 text-xs px-2.5 py-1 rounded-full font-extrabold tracking-widest uppercase">Quick Science Check</span>
+                            <h3 class="title-font text-white text-xl mt-1.5">Can You Answer This?</h3>
+                        </div>
+                        <div class="bg-indigo-800 text-indigo-300 text-xs font-bold py-1 px-3 rounded-full border border-indigo-700">
+                            Score: <span id="quiz-score" class="text-white font-black">0</span>/3
+                        </div>
+                    </div>
+
+                    <!-- Quiz Content -->
+                    <div id="quiz-card" class="bg-indigo-950/40 border border-indigo-700 rounded-2xl p-4">
+                        <p id="quiz-question" class="text-sm font-semibold text-white mb-3">Loading Question...</p>
+                        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div id="quiz-feedback" class="mt-3 text-xs font-bold hidden">
+                            <!-- Feedback populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-4 px-6 border-t-4 border-indigo-500 mt-8 text-center text-xs">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <p>&copy; 2026 SciPlay Lab. 3D Science interactive simulation for elementary students.</p>
+            <p class="flex items-center gap-1">Designed with <span class="text-rose-500">❤️</span> for Science Classrooms</p>
+        </div>
+    </footer>
+
+    <!-- INSTRUCTIONS MODAL -->
+    <div id="help-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-8 border-indigo-500 transform scale-95 transition-all duration-300">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-3">🧬</div>
+                <h3 class="title-font text-indigo-900 text-2xl mb-1">How to Play & Learn!</h3>
+                <p class="text-xs text-indigo-500 font-bold mb-4">Materi: Gaya Dapat Mengubah Bentuk Benda</p>
+            </div>
+            
+            <div class="space-y-3.5 text-sm text-slate-600 font-medium">
+                <div class="flex gap-3">
+                    <span class="text-indigo-500 text-lg">💡</span>
+                    <p><b>1. Select an Activity:</b> Try playing with Slime, bending a metallic wire, or breaking a wooden pencil!</p>
+                </div>
+                <div class="flex gap-3">
+                    <span class="text-indigo-500 text-lg">🎛️</span>
+                    <p><b>2. Apply Force:</b> Move the <b>Force Slider</b> at the bottom to increase the push/pull force on the object!</p>
+                </div>
+                <div class="flex gap-3">
+                    <span class="text-indigo-500 text-lg">🖱️</span>
+                    <p><b>3. Interact Directly:</b> You can click and drag directly inside the lab window to spin/examine the objects in 3D!</p>
+                </div>
+                <div class="flex gap-3">
+                    <span class="text-indigo-500 text-lg">🧠</span>
+                    <p><b>4. Brain Challenge:</b> Complete the Science Quiz questions at the bottom to test your cool science power!</p>
+                </div>
+            </div>
+
+            <button onclick="hideInstructions()" class="w-full mt-6 bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 rounded-2xl transition shadow-md border-b-4 border-indigo-700">
+                Let's Experiment! 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO EFFECTS (synthesized sound effects via Web Audio API) -->
+    <script>
+        // Synthesizer helper for sound effects
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'stretch') {
+                    // Slide up sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(350, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'snap') {
+                    // Crack wooden sound
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime + 0.05);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'metal') {
+                    // Metallic bend sound
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(250, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'success') {
+                    // Uplifting sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(390, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(520, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                } else if (type === 'fail') {
+                    // Buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                }
+            } catch (e) {
+                console.log("Audio not supported or allowed yet");
+            }
+        }
+    </script>
+
+    <!-- MAIN APP SCRIPT WITH THREE.JS SIMULATION -->
+    <script>
+        // Global State
+        let currentActivity = 'clay';
+        let forceSlider = document.getElementById('force-slider');
+        let forceBadgeText = document.getElementById('force-level-text');
+        let sliderValLabel = document.getElementById('slider-val-label');
+        let physicsAnalysisText = document.getElementById('physics-analysis');
+        let dialogueText = document.getElementById('professor-dialogue');
+        let forceIntensityBadge = document.getElementById('force-intensity-badge');
+
+        // Three.js variables
+        let scene, camera, renderer, container;
+        let clayMesh, wireMesh, pencilLeft, pencilRight;
+        let ambientLight, directionalLight;
+        let lastInjectedForce = 0;
+
+        // Start initialization after DOM loading
+        window.onload = function() {
+            init3DEnvironment();
+            setupInteractiveControls();
+            loadQuizQuestion();
+            
+            // Show instruction manual on startup
+            setTimeout(() => {
+                showInstructions();
+            }, 500);
+        };
+
+        // Initialize 3D Core Rendering environment
+        function init3DEnvironment() {
+            container = document.getElementById('canvas-container');
+            const width = container.clientWidth;
+            const height = container.clientHeight || 400; // fallback
+
+            // Create Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf1f8ff); // soft sky blue/white background
+
+            // Create Camera
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.set(0, 0, 8);
+
+            // Create Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            // Add Lights
+            ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+
+            directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 5, 5);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+
+            // Create specific meshes for activities
+            createClayMesh();
+            createWireMesh();
+            createPencilMesh();
+
+            // Set Initial Active Meshes visible
+            updateMeshesVisibility();
+
+            // Handle Resize
+            window.addEventListener('resize', onWindowResize);
+
+            // Start Animation Loop
+            animate();
+        }
+
+        // --- WEBGL OBJECT CREATION FUNCTIONS ---
+
+        // Activity 1: Soft deformable Clay / Slime
+        function createClayMesh() {
+            // We model clay using a sphere with subdivided vertices that we will stretch/compress
+            const geometry = new THREE.SphereGeometry(1.6, 32, 32);
+            
+            // Bright cartoon slime material
+            const material = new THREE.MeshToonMaterial({
+                color: 0x10b981, // Green slime
+                roughness: 0.1,
+                metalness: 0.1
+            });
+
+            clayMesh = new THREE.Mesh(geometry, material);
+            clayMesh.position.set(0, 0, 0);
+            clayMesh.castShadow = true;
+            scene.add(clayMesh);
+
+            // Save original vertex positions to allow restoration / dynamic deformation
+            clayMesh.userData = {
+                originalPositions: geometry.attributes.position.clone(),
+                type: 'clay'
+            };
+        }
+
+        // Activity 2: Metallic bendable wire
+        function createWireMesh() {
+            // We model a cylindrical wire that can bend along its length
+            const curvePoints = [];
+            for (let i = 0; i <= 10; i++) {
+                curvePoints.push(new THREE.Vector3(0, (i / 10) * 3 - 1.5, 0)); // straight vertical line
+            }
+            
+            const curve = new THREE.CatmullRomCurve3(curvePoints);
+            const geometry = new THREE.TubeGeometry(curve, 32, 0.12, 12, false);
+            
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x6366f1, // Blue-ish metallic purple
+                metalness: 0.8,
+                roughness: 0.3
+            });
+
+            wireMesh = new THREE.Mesh(geometry, material);
+            wireMesh.position.set(0, 0, 0);
+            scene.add(wireMesh);
+
+            wireMesh.userData = {
+                type: 'wire',
+                points: curvePoints
+            };
+        }
+
+        // Activity 3: Breakable Wooden Pencil
+        function createPencilMesh() {
+            // A composite object consisting of two pencil halves
+            const pencilGroup = new THREE.Group();
+
+            const pencilLength = 3.6;
+            const pencilRadius = 0.15;
+
+            // Common pencil textures modeled simply with solid standard colors
+            // Left Half
+            const leftGeom = new THREE.CylinderGeometry(pencilRadius, pencilRadius, pencilLength/2, 6);
+            const yellowWood = new THREE.MeshToonMaterial({ color: 0xf59e0b }); // Yellow body
+            
+            // Tip portion of pencil
+            const tipGeom = new THREE.ConeGeometry(pencilRadius, 0.5, 6);
+            const tipWood = new THREE.MeshToonMaterial({ color: 0xffedd5 }); // Wood beige
+            const leadGeom = new THREE.ConeGeometry(pencilRadius*0.3, 0.15, 6);
+            const leadTip = new THREE.MeshToonMaterial({ color: 0x334155 }); // Dark gray lead
+
+            // Construct left part
+            pencilLeft = new THREE.Group();
+            const cylinderLeft = new THREE.Mesh(leftGeom, yellowWood);
+            cylinderLeft.rotation.z = Math.PI / 2;
+            cylinderLeft.position.x = -pencilLength/4;
+            pencilLeft.add(cylinderLeft);
+
+            const coneTip = new THREE.Mesh(tipGeom, tipWood);
+            coneTip.rotation.z = -Math.PI / 2;
+            coneTip.position.x = -pencilLength/2 - 0.25;
+            pencilLeft.add(coneTip);
+
+            const coneLead = new THREE.Mesh(leadGeom, leadTip);
+            coneLead.rotation.z = -Math.PI / 2;
+            coneLead.position.x = -pencilLength/2 - 0.5 - 0.075;
+            pencilLeft.add(coneLead);
+
+            // Construct right part (eraser tip)
+            pencilRight = new THREE.Group();
+            const cylinderRight = new THREE.Mesh(leftGeom, yellowWood);
+            cylinderRight.rotation.z = Math.PI / 2;
+            cylinderRight.position.x = pencilLength/4;
+            pencilRight.add(cylinderRight);
+
+            // Add pink eraser
+            const eraserGeom = new THREE.CylinderGeometry(pencilRadius, pencilRadius, 0.3, 6);
+            const pinkEraser = new THREE.MeshToonMaterial({ color: 0xf43f5e });
+            const eraser = new THREE.Mesh(eraserGeom, pinkEraser);
+            eraser.rotation.z = Math.PI / 2;
+            eraser.position.x = pencilLength/2 + 0.15;
+            pencilRight.add(eraser);
+
+            // Silver metal holder
+            const holderGeom = new THREE.CylinderGeometry(pencilRadius*1.02, pencilRadius*1.02, 0.2, 6);
+            const silverMetal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9 });
+            const holder = new THREE.Mesh(holderGeom, silverMetal);
+            holder.rotation.z = Math.PI / 2;
+            holder.position.x = pencilLength/2;
+            pencilRight.add(holder);
+
+            pencilGroup.add(pencilLeft);
+            pencilGroup.add(pencilRight);
+
+            scene.add(pencilGroup);
+
+            pencilGroup.userData = {
+                type: 'pencil'
+            };
+        }
+
+        // Adjust visibility according to currently active science activity
+        function updateMeshesVisibility() {
+            clayMesh.visible = (currentActivity === 'clay');
+            wireMesh.visible = (currentActivity === 'wire');
+            pencilLeft.parent.visible = (currentActivity === 'pencil'); // whole pencil group
+
+            // Reset scene elements parameters
+            resetCurrentSimulation(false);
+        }
+
+        // --- WEBGL RENDER LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Slowly rotate object in view to appreciate its 3D depth, unless we are currently heavily interacting
+            const forceVal = parseInt(forceSlider.value);
+            
+            if (currentActivity === 'clay') {
+                if (forceVal < 5) {
+                    clayMesh.rotation.y += 0.005;
+                    clayMesh.rotation.x += 0.002;
+                }
+            } else if (currentActivity === 'wire') {
+                if (forceVal < 5) {
+                    wireMesh.rotation.y += 0.003;
+                }
+            } else if (currentActivity === 'pencil') {
+                if (forceVal < 5) {
+                    pencilLeft.parent.rotation.y += 0.004;
+                    pencilLeft.parent.rotation.x = Math.sin(Date.now() * 0.001) * 0.1;
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            if (!container) return;
+            const width = container.clientWidth;
+            const height = container.clientHeight || 400;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        }
+
+        // --- INTERACTIVITY & PHYSICS COMPUTATIONS ---
+
+        function setupInteractiveControls() {
+            // Drag overlay remover
+            container.addEventListener('mousedown', () => {
+                document.getElementById('canvas-overlay').classList.add('opacity-0', 'pointer-events-none');
+            });
+            container.addEventListener('touchstart', () => {
+                document.getElementById('canvas-overlay').classList.add('opacity-0', 'pointer-events-none');
+            });
+
+            // Listen to force slider changes
+            forceSlider.addEventListener('input', function(e) {
+                const val = parseInt(e.target.value);
+                applyInteractiveForce(val);
+            });
+        }
+
+        // Switch active lab activity
+        function switchActivity(act) {
+            currentActivity = act;
+            
+            // Reset slider state
+            forceSlider.value = 0;
+            applyInteractiveForce(0);
+
+            // Change UI colors and layout dynamically
+            const activeBtnClass = "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-700";
+            const inactiveBtnClass = "bg-slate-100 hover:bg-indigo-50 text-slate-700 border-slate-200 hover:border-indigo-300";
+
+            const btnClay = document.getElementById('btn-clay');
+            const btnWire = document.getElementById('btn-wire');
+            const btnPencil = document.getElementById('btn-pencil');
+
+            btnClay.className = "activity-btn w-full font-bold py-3.5 px-4 rounded-2xl shadow-sm border-2 flex items-center justify-between transition-all text-left " + (act === 'clay' ? activeBtnClass : inactiveBtnClass);
+            btnWire.className = "activity-btn w-full font-bold py-3.5 px-4 rounded-2xl shadow-sm border-2 flex items-center justify-between transition-all text-left " + (act === 'wire' ? activeBtnClass : inactiveBtnClass);
+            btnPencil.className = "activity-btn w-full font-bold py-3.5 px-4 rounded-2xl shadow-sm border-2 flex items-center justify-between transition-all text-left " + (act === 'pencil' ? activeBtnClass : inactiveBtnClass);
+
+            const titleText = document.getElementById('activity-title');
+
+            if (act === 'clay') {
+                titleText.innerHTML = '<i class="fa-solid fa-cookie-bite"></i> Activity: Slime & Clay Play';
+                dialogueText.innerHTML = "Ah, Slime and Clay! These materials are <span class='text-emerald-500 font-extrabold'>highly elastic and plastic</span>. Try increasing the <b>Force Slider</b> to push/pull. Look how easily they stretch and squash!";
+            } else if (act === 'wire') {
+                titleText.innerHTML = '<i class="fa-solid fa-link"></i> Activity: Metallic Wire Bending';
+                dialogueText.innerHTML = "Wires are made of metal. When we apply a <span class='text-amber-500 font-extrabold'>strong bending force</span>, we can turn a straight wire into beautiful creative shapes! Try bending it now!";
+            } else if (act === 'pencil') {
+                titleText.innerHTML = '<i class="fa-solid fa-pencil"></i> Activity: Pencil Snapping';
+                dialogueText.innerHTML = "Wood is a <span class='text-rose-500 font-extrabold'>brittle material</span>. If you apply a little force, it bends slightly. But if your force exceeds its strength... Oh no! Push the slider to see what happens!";
+            }
+
+            updateMeshesVisibility();
+        }
+
+        // Main algorithm mimicking physics reaction when force slider is shifted
+        function applyInteractiveForce(forcePercent) {
+            // Update UI indicators
+            sliderValLabel.innerText = `${forcePercent}% (${forcePercent < 30 ? 'Gentle' : forcePercent < 75 ? 'Moderate' : 'Extreme!'})`;
+            
+            const newtons = Math.round(forcePercent * 1.5);
+            forceBadgeText.innerText = `${newtons} N (Newtons)`;
+
+            if (forcePercent > 0) {
+                forceIntensityBadge.className = "bg-rose-500 text-white text-xs px-2.5 py-1 rounded-full font-bold border border-rose-600 flex items-center gap-1.5 shadow-md animate-bounce";
+            } else {
+                forceIntensityBadge.className = "bg-slate-100 text-slate-500 text-xs px-2.5 py-1 rounded-full font-bold border border-slate-200 flex items-center gap-1.5";
+                forceBadgeText.innerText = "0 N (None)";
+            }
+
+            // Route execution down to the specific 3D mesh modification routines
+            if (currentActivity === 'clay') {
+                deformClayMesh(forcePercent);
+            } else if (currentActivity === 'wire') {
+                deformWireMesh(forcePercent);
+            } else if (currentActivity === 'pencil') {
+                snapPencilMesh(forcePercent);
+            }
+
+            lastInjectedForce = forcePercent;
+        }
+
+        // Apply deformation to the green clay ball model
+        function deformClayMesh(forcePercent) {
+            const positions = clayMesh.geometry.attributes.position;
+            const originals = clayMesh.userData.originalPositions;
+            
+            // Streching/Squeezing factor
+            const factor = forcePercent / 100;
+            
+            // Apply squash & stretch formula along horizontal (X) and vertical (Y) coordinates
+            for (let i = 0; i < positions.count; i++) {
+                const x = originals.getX(i);
+                const y = originals.getY(i);
+                const z = originals.getZ(i);
+
+                // Compress vertical side, expand horizontal side
+                const deformedY = y * (1 - factor * 0.45);
+                const deformedX = x * (1 + factor * 0.45);
+                const deformedZ = z * (1 + factor * 0.45);
+
+                positions.setXYZ(i, deformedX, deformedY, deformedZ);
+            }
+            positions.needsUpdate = true;
+
+            // Update analysis box
+            if (forcePercent === 0) {
+                physicsAnalysisText.innerHTML = "No force. The clay remains in a perfectly round ball shape.";
+            } else if (forcePercent < 50) {
+                physicsAnalysisText.innerHTML = "Applying soft <span class='text-emerald-600 font-bold'>Compressing Force</span>. The slime starts to squish flat like a thick pancake!";
+                if (Math.abs(lastInjectedForce - forcePercent) > 15) playSound('stretch');
+            } else {
+                physicsAnalysisText.innerHTML = "Extreme <span class='text-emerald-700 font-extrabold'>Squeezing Force</span>! The clay is completely flattened out. Materials like clay easily retain their new shape!";
+            }
+        }
+
+        // Apply deformation to the wire model
+        function deformWireMesh(forcePercent) {
+            // Rebuild wire tube along a dynamically curving coordinate structure
+            const factor = forcePercent / 100;
+            const curvePoints = [];
+
+            // We make a curved arc representing the bent wire
+            for (let i = 0; i <= 10; i++) {
+                const segmentProgress = i / 10;
+                const straightY = segmentProgress * 3 - 1.5;
+                
+                // Curve wire horizontally according to how high the slider is
+                // Bend profile follows a sine wave to look realistic
+                const bendAmount = Math.sin(segmentProgress * Math.PI) * 1.5 * factor;
+                
+                curvePoints.push(new THREE.Vector3(bendAmount, straightY, 0));
+            }
+
+            // Replace current wire mesh geometry with a newly formulated bent tube path
+            const curve = new THREE.CatmullRomCurve3(curvePoints);
+            const newGeom = new THREE.TubeGeometry(curve, 32, 0.12, 12, false);
+            
+            wireMesh.geometry.dispose();
+            wireMesh.geometry = newGeom;
+
+            // Play sound effects & print insights
+            if (forcePercent === 0) {
+                physicsAnalysisText.innerHTML = "The metal wire is straight. Its atoms are holding onto each other firmly.";
+            } else if (forcePercent < 50) {
+                physicsAnalysisText.innerHTML = "Applying <span class='text-indigo-600 font-bold'>Bending Force</span>. The wire starts to curve. High force is needed to shape rigid metals!";
+                if (Math.abs(lastInjectedForce - forcePercent) > 15) playSound('metal');
+            } else {
+                physicsAnalysisText.innerHTML = "Magnificent! The wire is bent completely. Metals change shape permanently when the bending force exceeds their threshold.";
+            }
+        }
+
+        // Apply snapped animation to the wooden pencil halves
+        function snapPencilMesh(forcePercent) {
+            const maxBendAngle = 0.08; // subtle wooden bend before breaking point
+            const snapThreshold = 65; // breaking point at 65% Force
+
+            if (forcePercent < snapThreshold) {
+                // Pre-snapping: Slightly bend both pieces together to mimic elasticity limits
+                const progress = forcePercent / snapThreshold;
+                const angle = progress * maxBendAngle;
+
+                pencilLeft.rotation.z = -angle;
+                pencilLeft.position.y = -angle * 0.5;
+                pencilRight.rotation.z = angle;
+                pencilRight.position.y = -angle * 0.5;
+
+                // Position offsets reset
+                pencilLeft.position.x = 0;
+                pencilRight.position.x = 0;
+
+                physicsAnalysisText.innerHTML = `Pencil is bending slightly under pressure (<span class="font-bold text-amber-600">${forcePercent}% force</span>). Wood can survive small forces...`;
+            } else {
+                // Post-snapping: Pencil split! Both pieces split and fall down.
+                const snapSeverity = (forcePercent - snapThreshold) / (100 - snapThreshold);
+                
+                // Apply visual fracture rotation and separation distance
+                pencilLeft.rotation.z = -0.3 - (snapSeverity * 0.4);
+                pencilLeft.position.x = -0.2 - (snapSeverity * 0.5);
+                pencilLeft.position.y = -0.4 - (snapSeverity * 0.6);
+
+                pencilRight.rotation.z = 0.3 + (snapSeverity * 0.4);
+                pencilRight.position.x = 0.2 + (snapSeverity * 0.5);
+                pencilRight.position.y = -0.4 - (snapSeverity * 0.6);
+
+                // Play snap audio exactly upon crossed transition
+                if (lastInjectedForce < snapThreshold) {
+                    playSound('snap');
+                }
+
+                physicsAnalysisText.innerHTML = "🚨 <b>SNAP!</b> The wood reached its limit! The force applied was too large, <span class='text-rose-600 font-extrabold'>breaking the object permanently</span> into two pieces!";
+            }
+        }
+
+        // Restore initial default shapes in active playground
+        function resetCurrentSimulation(playSfx = true) {
+            forceSlider.value = 0;
+            applyInteractiveForce(0);
+            if (playSfx) playSound('success');
+        }
+
+        // --- DIALOGUE & USER HELPERS ---
+        function showInstructions() {
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+
+        function hideInstructions() {
+            document.getElementById('help-modal').classList.add('hidden');
+            playSound('success');
+        }
+
+        // --- SCIENCE QUIZ SYSTEM FOR GRADE 3 ---
+        const quizQuestions = [
+            {
+                q: "What happens when you squeeze a lump of soft clay with your hand?",
+                options: [
+                    "It changes its color",
+                    "The clay changes its shape",
+                    "The clay disappears",
+                    "It becomes a liquid metal"
+                ],
+                correct: 1,
+                hint: "Squeezing is a pushing force!"
+            },
+            {
+                q: "Which force is mainly applied when you stretch a rubber band or slime?",
+                options: [
+                    "A pulling force",
+                    "A pushing force",
+                    "Heating force",
+                    "Magnetic force"
+                ],
+                correct: 0,
+                hint: "Stretching pulls the ends away!"
+            },
+            {
+                q: "Why does a wooden pencil snap in half instead of bending forever?",
+                options: [
+                    "Wood is very elastic like clay",
+                    "Wood does not experience forces",
+                    "Wood is brittle and breaks under too much force",
+                    "The pencil wanted to be two pencils"
+                ],
+                correct: 2,
+                hint: "Brittle materials break when the force is too high!"
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+
+        function loadQuizQuestion() {
+            const qData = quizQuestions[currentQuestionIdx];
+            const qText = document.getElementById('quiz-question');
+            const optionsBox = document.getElementById('quiz-options');
+            const feedbackBox = document.getElementById('quiz-feedback');
+
+            feedbackBox.classList.add('hidden');
+            qText.innerText = `Q${currentQuestionIdx + 1}: ${qData.q}`;
+            optionsBox.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-indigo-800/80 hover:bg-indigo-700 text-white font-medium text-xs py-2 px-3 rounded-xl transition duration-150 border border-indigo-700/60 flex items-center gap-2";
+                btn.innerHTML = `<span class="bg-indigo-600 text-indigo-200 w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0 text-[10px]">${String.fromCharCode(65 + idx)}</span> <span>${opt}</span>`;
+                btn.onclick = () => submitAnswer(idx);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function submitAnswer(chosenIdx) {
+            const qData = quizQuestions[currentQuestionIdx];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            
+            feedbackBox.classList.remove('hidden');
+
+            if (chosenIdx === qData.correct) {
+                score++;
+                playSound('success');
+                document.getElementById('quiz-score').innerText = score;
+                feedbackBox.className = "mt-3 text-xs font-bold text-emerald-400 flex items-center gap-1.5 animate-bounce";
+                feedbackBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct! Outstanding Job!`;
+            } else {
+                playSound('fail');
+                feedbackBox.className = "mt-3 text-xs font-bold text-rose-400 flex items-center gap-1.5";
+                feedbackBox.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Oops! Hint: ${qData.hint}`;
+            }
+
+            // Lock options
+            const buttons = document.querySelectorAll('#quiz-options button');
+            buttons.forEach(b => b.disabled = true);
+
+            // Move forward after a short delay
+            setTimeout(() => {
+                currentQuestionIdx = (currentQuestionIdx + 1) % quizQuestions.length;
+                loadQuizQuestion();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

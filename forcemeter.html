@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic Friction Dynamics Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+            color: #f1f5f9;
+        }
+
+        /* Lab blackboard texture */
+        .blackboard {
+            background: linear-gradient(135deg, #1e3a1e 0%, #142814 100%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 25px rgba(0,0,0,0.5);
+            border: 12px solid #854d0e; /* Wooden frame */
+        }
+
+        /* Realistic Floor Styles */
+        .wood-floor {
+            background: repeating-linear-gradient(90deg, #78350f, #78350f 40px, #451a03 40px, #451a03 80px);
+            border-top: 4px solid #f59e0b;
+        }
+        
+        .concrete-floor {
+            background: #64748b;
+            background-image: radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%), radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            border-top: 4px solid #cbd5e1;
+        }
+
+        .grass-floor {
+            background: #15803d;
+            background-image: linear-gradient(135deg, #16a34a 25%, transparent 25%), linear-gradient(225deg, #16a34a 25%, transparent 25%), linear-gradient(45deg, #16a34a 25%, transparent 25%), linear-gradient(315deg, #16a34a 25%, transparent 25%);
+            background-position: 10px 0, 10px 0, 0 0, 0 0;
+            background-size: 20px 20px;
+            border-top: 4px solid #86efac;
+        }
+
+        .ice-floor {
+            background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+            border-top: 4px solid #ffffff;
+            box-shadow: 0 -5px 15px rgba(186, 230, 253, 0.4);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Glassmorphism elements */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-3 md:p-6 overflow-x-hidden">
+
+    <!-- Header Lab Panel -->
+    <header class="w-full max-w-6xl flex flex-col md:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-slate-700/50">
+        <div>
+            <div class="flex items-center gap-3">
+                <span class="bg-blue-500 text-white p-2 rounded-xl shadow-lg shadow-blue-500/30 animate-pulse">
+                    <i class="fa-solid fa-microscope text-xl"></i>
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
+                    DIGITAL FRICTION DYNAMICS LAB
+                </h1>
+            </div>
+            <p class="text-slate-400 text-xs md:text-sm mt-1">
+                Simulate static & kinetic friction forces in real-time based on object geometry and interface materials.
+            </p>
+        </div>
+        
+        <div class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-2xl border border-slate-700">
+            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
+            <span class="text-xs font-semibold text-slate-300">Sensor Status: <strong class="text-emerald-400">Calibrated</strong></span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left Side: Interactive Board & Simulation Window (8 Columns) -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- Realtime Massive Forcemeter (Spring Balance) Display -->
+            <div class="glass-card rounded-3xl p-4 md:p-6 border border-slate-700 shadow-xl flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-400 tracking-wider uppercase"><i class="fa-solid fa-magnifying-glass-chart mr-1 text-sky-400"></i> Forcemeter Precision Display</span>
+                    <span class="bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full text-xs font-black" id="motion-state">IDLE (STATIC)</span>
+                </div>
+                
+                <!-- Large Mechanical Forcemeter Ruler -->
+                <div class="relative w-full h-24 bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl border-2 border-slate-600 overflow-hidden flex items-center px-4">
+                    <!-- Glass Shine -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none h-1/2"></div>
+                    
+                    <!-- Scale Container -->
+                    <div class="relative w-full h-full flex items-center">
+                        
+                        <!-- Center Tension Shaft Rod (Moves to right when pulled) -->
+                        <div id="meter-tension-shaft" class="absolute left-0 h-4 bg-gradient-to-b from-slate-300 to-slate-500 border border-slate-600 rounded-r shadow-md transition-all duration-75" style="width: 40px;"></div>
+                        
+                        <!-- Ruler Tick Marks (0 to 15 Newtons) -->
+                        <div class="absolute inset-0 flex justify-between items-start pt-2 px-1 select-none">
+                            <div class="w-full flex justify-between text-[11px] font-black text-slate-400" id="forcemeter-ticks">
+                                <!-- Generated Dynamically via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Real Red Slider Pointer (Indicates force) -->
+                        <div id="meter-red-pointer" class="absolute top-1 h-[70px] w-2 bg-red-500 z-10 transition-all duration-75 shadow-lg shadow-red-500/50" style="left: 40px;">
+                            <div class="absolute -top-1.5 -left-1.5 w-5 h-4 bg-red-600 rounded-sm flex items-center justify-center text-[8px] text-white font-bold shadow">N</div>
+                        </div>
+
+                        <!-- Current Force Digital HUD Overlay -->
+                        <div class="absolute right-4 bottom-3 bg-black/60 border border-slate-700 rounded-xl px-4 py-1.5 text-center">
+                            <span class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest">Tension Force</span>
+                            <span class="text-2xl font-black text-amber-400 tracking-wide" id="digital-force-readout">0.00 N</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual Simulation Canvas -->
+            <div class="relative w-full h-[320px] bg-slate-950 rounded-3xl border-4 border-slate-700 overflow-hidden flex flex-col justify-end shadow-2xl">
+                <!-- Lab Wallpaper Grid Background -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:30px_30px] opacity-20 pointer-events-none"></div>
+
+                <!-- Live Indicator Floating Text -->
+                <div class="absolute top-4 left-4 z-10 flex gap-2">
+                    <span class="bg-blue-600/90 text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow flex items-center gap-1.5">
+                        <i class="fa-solid fa-cube" id="obj-indicator-icon"></i> Object: <span id="obj-indicator-name" class="text-amber-300">Shoe</span>
+                    </span>
+                    <span class="bg-slate-800/90 text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow flex items-center gap-1.5 border border-slate-700">
+                        <i class="fa-solid fa-layer-group"></i> Surface: <span id="sole-indicator-name" class="text-cyan-300">Plastic</span>
+                    </span>
+                </div>
+
+                <!-- Simulation Interactive Area -->
+                <div class="relative w-full h-full flex items-end justify-start pb-12 select-none">
+                    
+                    <!-- Dynamic Floor Track Surface -->
+                    <div id="lab-ground" class="absolute bottom-0 left-0 w-full h-12 transition-all duration-500 concrete-floor"></div>
+
+                    <!-- Rig Container (Object, string, hook, pulling hand) -->
+                    <div id="lab-rig" class="absolute bottom-6 left-8 flex items-end transition-transform duration-75" style="transform: translateX(0px);">
+                        
+                        <!-- MAIN OBJECT CONTAINER -->
+                        <div class="relative w-40 h-32 flex items-end justify-center" id="active-object-wrapper">
+                            <!-- SVG models will be dynamically rendered here -->
+                        </div>
+
+                        <!-- Heavy Duty Hook & Tow Rope -->
+                        <div class="relative h-16 w-20 -ml-2 flex items-center">
+                            <svg class="w-full h-4" viewBox="0 0 100 15">
+                                <line x1="0" y1="7" x2="100" y2="7" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2" />
+                                <circle cx="5" cy="7" r="4" fill="#475569" />
+                                <path d="M90,2 Q100,7 90,12" fill="none" stroke="#475569" stroke-width="3" />
+                            </svg>
+                        </div>
+
+                        <!-- Pulling Hand -->
+                        <div id="lab-pulling-hand" class="w-20 h-20 -ml-1 transition-transform duration-200">
+                            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+                                <path d="M5,45 Q15,40 25,40 Q40,32 55,38 C65,42 70,35 80,45 C88,53 90,65 80,75 C70,85 55,85 45,80 C35,76 20,80 10,70 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+                                <path d="M38,40 Q42,48 35,55 M48,42 Q52,50 45,58 M58,45 Q62,53 55,61" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M5,45 L1,42 L1,72 L5,70 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                                <path d="M5,42 L5,73" stroke="#cbd5e1" stroke-width="3" />
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Control Bar Panel inside Simulation Frame -->
+                <div class="h-14 bg-slate-900 border-t-2 border-slate-700 flex items-center justify-between px-6 z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-400">Target Friction Threshold:</span>
+                        <span class="text-lg font-black text-amber-400" id="target-max-force">3.00 N</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button id="btn-reset" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-bold px-4 py-1.5 rounded-xl text-xs transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                        <button id="btn-pull" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-black px-6 py-2 rounded-xl text-sm transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                            <i class="fa-solid fa-play"></i> PULL OBJECT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Side: Object & Material Configurator Panel (4 Columns) -->
+        <section class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- STEP 1: SELECT PHYSICAL OBJECT -->
+            <div class="glass-card rounded-3xl p-5 border border-slate-700 flex flex-col gap-4">
+                <h3 class="font-extrabold text-base text-slate-100 flex items-center gap-2">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold">1</span>
+                    Select Test Object
+                </h3>
+
+                <!-- Grid of Object Cards -->
+                <div class="grid grid-cols-2 gap-3" id="object-selector-grid">
+                    <!-- Cards populated dynamically -->
+                </div>
+            </div>
+
+            <!-- STEP 2: SELECT SOLE / INTERFACE MATERIAL -->
+            <div class="glass-card rounded-3xl p-5 border border-slate-700 flex flex-col gap-4 flex-grow">
+                <h3 class="font-extrabold text-base text-slate-100 flex items-center gap-2">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold">2</span>
+                    Configure Contact Base
+                </h3>
+
+                <!-- Active Options Box Container -->
+                <div class="flex flex-col gap-3 flex-grow justify-start" id="materials-container">
+                    <!-- Material choices populated dynamically -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Detailed Science Insights Panel -->
+    <section class="w-full max-w-6xl mt-6">
+        <div class="blackboard rounded-3xl p-6 text-slate-100">
+            <h2 class="font-bold text-xl mb-4 text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-chalkboard-user"></i> Scientific Explanation: Why Does Friction Change?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm leading-relaxed opacity-95">
+                <div class="border-r border-emerald-800/50 pr-4">
+                    <h4 class="font-bold text-emerald-300 mb-1">Coefficient of Friction ($\mu$)</h4>
+                    <p class="text-xs text-slate-300">
+                        Every material pair has a unique coefficient of friction. Rubber on grass or abrasive sandpaper forms strong microscopic interlocking bonds compared to smooth polished metal on flat ice or plastic.
+                    </p>
+                </div>
+                <div class="border-r border-emerald-800/50 pr-4">
+                    <h4 class="font-bold text-emerald-300 mb-1">Static vs Kinetic Friction</h4>
+                    <p class="text-xs text-slate-300">
+                        Before motion begins, pulling forces are balanced by static friction. The moment the pulling force exceeds the maximum static limit ($F_s = \mu_s \cdot F_N$), the object slips and transitions into kinetic friction ($F_k$), which is slightly easier to pull.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-emerald-300 mb-1">Rolling Resistance</h4>
+                    <p class="text-xs text-slate-300">
+                        Spherical objects like sports balls and marbles experience rolling resistance instead of sliding friction. This mechanical advantage yields significantly lower opposition forces compared to flat-bottomed shoes or tyres.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lab Footer Info -->
+    <footer class="w-full text-center py-6 text-xs text-slate-500 font-semibold mt-4">
+        Interactive Physics Friction Lab &copy; 2026. Built for classroom instruction.
+    </footer>
+
+    <!-- Simulation Scripting -->
+    <script>
+        // Data Structure for all Objects and their custom materials
+        const experimentData = {
+            shoe: {
+                id: 'shoe',
+                name: 'Sports Shoe',
+                icon: 'fa-shoe-prints',
+                description: 'Casual sneaker with dynamic laces and customizable sole profile.',
+                svg: `
+                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
+                        <!-- Upper shoe silhouette -->
+                        <path d="M15,85 Q12,55 35,55 Q45,55 60,38 C75,18 115,15 125,18 C135,20 142,42 145,55 C148,68 145,85 145,85 L140,88 L15,88 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5"/>
+                        <!-- Leather textures and contours -->
+                        <path d="M40,55 C55,55 70,40 85,35" fill="none" stroke="#2563eb" stroke-width="2" />
+                        <path d="M22,65 Q35,62 45,75" fill="none" stroke="#1d4ed8" stroke-width="2" />
+                        <!-- White Toe Cap -->
+                        <path d="M15,85 Q13,70 25,65 C32,60 38,70 36,85 Z" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                        <!-- Heel Support Structure -->
+                        <path d="M115,18 Q125,18 128,28 Q122,38 112,32 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                        <!-- White Shoelaces -->
+                        <path d="M68,43 L85,28 M62,51 L79,36 M56,59 L73,44" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Dynamic customizable sole piece -->
+                        <path id="svg-shoe-sole" d="M14,84 L146,84 C146,84 148,93 140,93 L20,93 C12,93 14,84 14,84 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+                    </svg>
+                `,
+                materials: [
+                    { id: 'plastic', name: 'Plastic Base', force: 3.0, desc: 'Slick plastic polymer with minor friction.', color: '#93c5fd', border: '#3b82f6', floor: 'concrete-floor' },
+                    { id: 'cardboard', name: 'Cardboard Base', force: 4.0, desc: 'Coarse structural paper fibres with medium friction.', color: '#b45309', border: '#78350f', floor: 'wood-floor' },
+                    { id: 'sandpaper', name: 'Sandpaper Base', force: 10.0, desc: 'Rough silica carbide grain with maximum friction.', color: '#4b5563', border: '#1f2937', floor: 'grass-floor' }
+                ]
+            },
+            tyre: {
+                id: 'tyre',
+                name: 'Heavy Duty Tyre',
+                icon: 'fa-circle-dot',
+                description: 'Heavy duty composite rubber tyre with specialized surface wraps.',
+                svg: `
+                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
+                        <circle cx="80" cy="60" r="45" fill="#1e293b" stroke="#0f172a" stroke-width="6"/>
+                        <circle cx="80" cy="60" r="41" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="10, 5"/>
+                        <circle cx="80" cy="60" r="47" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4, 6"/>
+                        <circle cx="80" cy="60" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+                        <circle cx="80" cy="60" r="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <path d="M80,15 L80,105 M35,60 L125,60" stroke="#64748b" stroke-width="3" />
+                        <circle cx="80" cy="60" r="6" fill="#475569" />
+                        <rect id="svg-tyre-contact" x="50" y="100" width="60" height="5" rx="2" fill="#e2e8f0" />
+                    </svg>
+                `,
+                materials: [
+                    { id: 'iron', name: 'Steel Lining', force: 2.0, desc: 'Steel alloy on flat concrete, low friction.', color: '#cbd5e1', border: '#64748b', floor: 'concrete-floor' },
+                    { id: 'cloth', name: 'Canvas Wrap', force: 5.0, desc: 'Interwoven synthetic cloth dampening slide.', color: '#fca5a5', border: '#dc2626', floor: 'wood-floor' },
+                    { id: 'rubber', name: 'Raw Rubber', force: 8.0, desc: 'Premium soft tread rubber, highly cohesive.', color: '#0f172a', border: '#000000', floor: 'grass-floor' }
+                ]
+            },
+            ball: {
+                id: 'ball',
+                name: 'Sports Ball',
+                icon: 'fa-baseball',
+                description: 'Inflatable playground ball experiencing rolling resistance.',
+                svg: `
+                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
+                        <circle cx="80" cy="60" r="40" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+                        <path d="M80,30 L90,40 L85,55 L75,55 L70,40 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+                        <path d="M80,30 L80,20" stroke="#0f172a" stroke-width="2" />
+                        <path d="M90,40 L105,38" stroke="#0f172a" stroke-width="2" />
+                        <path d="M85,55 L100,65 L110,60" stroke="#0f172a" stroke-width="2" />
+                        <path d="M75,55 L60,65 L50,60" stroke="#0f172a" stroke-width="2" />
+                        <path d="M70,40 L55,38" stroke="#0f172a" stroke-width="2" />
+                        <path d="M100,65 L95,85 L80,90 C80,90 70,88 65,85 L60,65" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <path d="M95,85 L80,100" stroke="#0f172a" stroke-width="2" />
+                        <path d="M42,45 C50,30 70,25 95,35" fill="none" stroke="#cbd5e1" stroke-width="3" />
+                        <ellipse id="svg-ball-contact" cx="80" cy="99" rx="18" ry="3" fill="#94a3b8" />
+                    </svg>
+                `,
+                materials: [
+                    { id: 'glass', name: 'Glass Track', force: 0.4, desc: 'Ultra-low rolling resistance sliding.', color: '#e0f2fe', border: '#38bdf8', floor: 'ice-floor' },
+                    { id: 'cement', name: 'Cement Track', force: 1.2, desc: 'Smooth horizontal lab pavement.', color: '#94a3b8', border: '#475569', floor: 'concrete-floor' },
+                    { id: 'grass', name: 'Grass Field', force: 2.5, desc: 'Blades of grass absorbing rotational kinetic energy.', color: '#22c55e', border: '#15803d', floor: 'grass-floor' }
+                ]
+            },
+            marble: {
+                id: 'marble',
+                name: 'Glass Marble',
+                icon: 'fa-bowling-ball',
+                description: 'Reflective structural glass marble with embedded ribbon patterns.',
+                svg: `
+                    <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-lg">
+                        <circle cx="80" cy="60" r="22" fill="url(#glass-grad)" stroke="#0284c7" stroke-width="3"/>
+                        <path d="M68,52 C72,45 85,45 92,62 C95,70 82,78 74,72 C70,68 66,58 78,56" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M72,58 C74,52 82,52 86,62" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="73" cy="48" rx="6" ry="3" fill="#ffffff" transform="rotate(-30 73 48)"/>
+                        <circle id="svg-marble-contact" cx="80" cy="81" r="5" fill="#bae6fd" opacity="0.8"/>
+                        
+                        <defs>
+                            <radialGradient id="glass-grad" cx="40%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="70%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                `,
+                materials: [
+                    { id: 'ice', name: 'Ice Coating', force: 0.1, desc: 'Near zero resistance, moves without effort.', color: '#bae6fd', border: '#ffffff', floor: 'ice-floor' },
+                    { id: 'wood', name: 'Wood Board', force: 0.5, desc: 'Varnished hardwood panel with minimal drag.', color: '#b45309', border: '#78350f', floor: 'wood-floor' },
+                    { id: 'carpet', name: 'Shag Carpet', force: 1.0, desc: 'Dense carpet fibers absorbing marble momentum.', color: '#a855f7', border: '#7e22ce', floor: 'concrete-floor' }
+                ]
+            }
+        };
+
+        // State variables
+        let currentObjectId = 'shoe';
+        let currentMaterialId = 'plastic';
+        let isRunning = false;
+        let animId = null;
+
+        // Populate scale on the forcemeter
+        function initForcemeterTicks() {
+            const ticksContainer = document.getElementById('forcemeter-ticks');
+            ticksContainer.innerHTML = '';
+            for (let i = 0; i <= 15; i++) {
+                const tickDiv = document.createElement('div');
+                tickDiv.className = 'flex flex-col items-center flex-1 relative';
+                
+                const isMajor = i % 5 === 0;
+                const isEven = i % 2 === 0;
+                
+                tickDiv.innerHTML = `
+                    <div class="w-[2px] ${isMajor ? 'h-6 bg-slate-200' : isEven ? 'h-4 bg-slate-400' : 'h-2 bg-slate-500'}"></div>
+                    <span class="mt-1 ${isMajor ? 'text-slate-100 font-extrabold text-[12px]' : 'text-slate-500 text-[9px]'}">${i}</span>
+                `;
+                ticksContainer.appendChild(tickDiv);
+            }
+        }
+
+        // Render target selector cards
+        function renderObjectSelector() {
+            const grid = document.getElementById('object-selector-grid');
+            grid.innerHTML = '';
+
+            Object.keys(experimentData).forEach(key => {
+                const obj = experimentData[key];
+                const isSelected = key === currentObjectId;
+
+                const card = document.createElement('div');
+                card.className = `cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col items-center gap-2 text-center select-none ${
+                    isSelected 
+                    ? 'border-blue-500 bg-blue-500/10 shadow-lg shadow-blue-500/10' 
+                    : 'border-slate-700 bg-slate-800/40 hover:border-slate-600'
+                }`;
+                card.onclick = () => selectObject(key);
+
+                card.innerHTML = `
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg ${
+                        isSelected ? 'bg-blue-500 text-slate-950' : 'bg-slate-700 text-slate-300'
+                    }">
+                        <i class="fa-solid ${obj.icon}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs text-slate-200">${obj.name}</h4>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render base modification options
+        function renderMaterialOptions() {
+            const container = document.getElementById('materials-container');
+            container.innerHTML = '';
+
+            const obj = experimentData[currentObjectId];
+
+            obj.materials.forEach(mat => {
+                const isSelected = mat.id === currentMaterialId;
+
+                const card = document.createElement('div');
+                card.className = `cursor-pointer rounded-2xl p-3 border-2 transition-all flex items-center justify-between select-none ${
+                    isSelected 
+                    ? 'border-cyan-500 bg-cyan-500/10 shadow-lg' 
+                    : 'border-slate-700 bg-slate-800/30 hover:border-slate-600'
+                }`;
+                card.onclick = () => selectMaterial(mat.id);
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full border-2 border-slate-500 flex items-center justify-center ${isSelected ? 'border-cyan-400' : ''}">
+                            <div class="w-2 h-2 rounded-full ${isSelected ? 'bg-cyan-400' : 'bg-transparent'}"></div>
+                        </div>
+                        <div class="text-left">
+                            <span class="block font-bold text-sm text-slate-100">${mat.name}</span>
+                            <span class="block text-[11px] text-slate-400 leading-tight">${mat.desc}</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-slate-700 text-amber-300 font-extrabold px-2.5 py-1 rounded-lg text-xs border border-slate-600">
+                            ${mat.force.toFixed(1)} N
+                        </span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectObject(objId) {
+            if (isRunning) return;
+            currentObjectId = objId;
+            currentMaterialId = experimentData[objId].materials[0].id;
+            
+            updateScene();
+        }
+
+        function selectMaterial(matId) {
+            if (isRunning) return;
+            currentMaterialId = matId;
+
+            updateScene();
+        }
+
+        function updateScene() {
+            const obj = experimentData[currentObjectId];
+            const mat = obj.materials.find(m => m.id === currentMaterialId);
+
+            renderObjectSelector();
+            renderMaterialOptions();
+
+            document.getElementById('obj-indicator-name').innerText = obj.name;
+            document.getElementById('sole-indicator-name').innerText = mat.name;
+            document.getElementById('target-max-force').innerText = `${mat.force.toFixed(2)} N`;
+
+            const wrapper = document.getElementById('active-object-wrapper');
+            wrapper.innerHTML = obj.svg;
+
+            setTimeout(() => {
+                const shoeSole = document.getElementById('svg-shoe-sole');
+                const tyreContact = document.getElementById('svg-tyre-contact');
+                const ballContact = document.getElementById('svg-ball-contact');
+                const marbleContact = document.getElementById('svg-marble-contact');
+
+                if (shoeSole) {
+                    shoeSole.style.fill = mat.color;
+                    shoeSole.style.stroke = mat.border;
+                }
+                if (tyreContact) {
+                    tyreContact.style.fill = mat.color;
+                }
+                if (ballContact) {
+                    ballContact.style.fill = mat.color;
+                }
+                if (marbleContact) {
+                    marbleContact.style.fill = mat.color;
+                }
+            }, 10);
+
+            const labGround = document.getElementById('lab-ground');
+            labGround.className = `absolute bottom-0 left-0 w-full h-12 transition-all duration-500 ${mat.floor}`;
+
+            resetScene();
+        }
+
+        function resetScene() {
+            if (animId) {
+                cancelAnimationFrame(animId);
+            }
+            isRunning = false;
+
+            document.getElementById('btn-pull').disabled = false;
+            document.getElementById('btn-pull').classList.remove('opacity-50', 'cursor-not-allowed');
+
+            document.getElementById('motion-state').innerText = "IDLE (STATIC)";
+            document.getElementById('motion-state').className = "bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full text-xs font-black";
+            document.getElementById('digital-force-readout').innerText = "0.00 N";
+
+            document.getElementById('meter-red-pointer').style.left = "40px";
+            document.getElementById('meter-tension-shaft').style.width = "40px";
+            document.getElementById('lab-rig').style.transform = "translateX(0px)";
+        }
+
+        function executeSimulation() {
+            if (isRunning) return;
+            isRunning = true;
+
+            const btnPull = document.getElementById('btn-pull');
+            btnPull.disabled = true;
+            btnPull.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const obj = experimentData[currentObjectId];
+            const mat = obj.materials.find(m => m.id === currentMaterialId);
+            const limitForce = mat.force;
+
+            const duration = 3000; 
+            const startTime = performance.now();
+
+            const pointerMinPos = 40;  
+            const pointerMaxPos = 440; 
+
+            const motionState = document.getElementById('motion-state');
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                const t = progress;
+                const forceProgress = t < 0.5 ? (4 * t * t * t) : (1 - Math.pow(-2 * t + 2, 3) / 2);
+                
+                const currentForce = forceProgress * limitForce;
+                document.getElementById('digital-force-readout').innerText = `${currentForce.toFixed(2)} N`;
+
+                const forceRatio = currentForce / 15.0; 
+                const pointerLeft = pointerMinPos + (forceRatio * (pointerMaxPos - pointerMinPos));
+                
+                document.getElementById('meter-red-pointer').style.left = `${pointerLeft}px`;
+                document.getElementById('meter-tension-shaft').style.width = `${pointerLeft}px`;
+
+                if (currentForce < limitForce * 0.98) {
+                    motionState.innerText = "RESISTING (STATIC)";
+                    motionState.className = "bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full text-xs font-black";
+                } else {
+                    motionState.innerText = "SLIDING (KINETIC)";
+                    motionState.className = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-black animate-pulse";
+                }
+
+                if (progress > 0.45) {
+                    const slideProgress = (progress - 0.45) / 0.55;
+                    const travelX = slideProgress * 150; 
+                    document.getElementById('lab-rig').style.transform = `translateX(${travelX}px)`;
+                }
+
+                if (progress < 1) {
+                    animId = requestAnimationFrame(animate);
+                } else {
+                    isRunning = false;
+                }
+            }
+
+            animId = requestAnimationFrame(animate);
+        }
+
+        document.getElementById('btn-pull').addEventListener('click', executeSimulation);
+        document.getElementById('btn-reset').addEventListener('click', resetScene);
+
+        window.onload = () => {
+            initForcemeterTicks();
+            updateScene();
+        };
+    </script>
+</body>
+</html>
